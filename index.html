@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Habilidades efectivas para la negociación</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Conceptos centrales de negociación: conflicto de intereses, interdependencia, comunicación, concesiones, acuerdo y rol del negociador en la vida cotidiana.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Análisis de estilos competitivos y colaborativos, criterios según contexto, poder, duración, MAAN, objetivos y uso estratégico de la información.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Situaciones reales de negociación simple y compleja, preparación, definición de objetivos, alternativas, uso de información y gestión del conflicto.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Práctica aplicada de comportamiento, formulación de propuestas, manejo de concesiones, cierre, validación de acuerdos y desarrollo del perfil de negociador efectivo.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+       // ===== ACTIVIDADES: Habilidades efectivas para la negociación ===
+
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+
+  sintesis: [
+    {
+      type: 'text',
+      badge: 'Negociación',
+      title: 'Concepto general de negociación',
+      instruction: 'Explicá qué se entiende por negociación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('proceso de comunicacion') || v.includes('proceso de comunicación')) &&
+          (v.includes('partes interdependientes') || v.includes('interdependencia')) &&
+          (v.includes('intereses divergentes') || v.includes('conflicto de intereses')) &&
+          (v.includes('acuerdo') || v.includes('concesiones mutuas'))
+        );
+      },
+      tutor: 'Pensá en intercambio y acuerdo.',
+      explanation: 'La negociación es un proceso de comunicación entre partes interdependientes con intereses divergentes que buscan alcanzar un acuerdo mediante concesiones mutuas.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Origen',
+      title: 'Origen de la negociación',
+      instruction: 'Explicá por qué surge la negociación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('necesitan recursos del otro') || v.includes('dependen de recursos del otro') || v.includes('interdependencia de recursos')) &&
+          (v.includes('conflicto de intereses') || v.includes('intereses opuestos') || v.includes('intereses divergentes'))
+        );
+      },
+      tutor: 'Pensá en necesidad y recursos.',
+      explanation: 'La negociación surge cuando las partes necesitan recursos del otro y reconocen un conflicto de intereses.' // [file:26]
+    },
+    {
+      type: 'checklist',
+      badge: 'Características',
+      title: 'Características de la negociación',
+      instruction: 'Marcá características propias de la negociación.',
+      items: [
+        { text: 'Interdependencia', correct: true },
+        { text: 'Uso de la violencia', correct: false },
+        { text: 'Comunicación', correct: true }
+      ],
+      tutor: 'Pensá en diálogo.',
+      explanation: 'La negociación se basa en la comunicación y el intercambio, no en la imposición.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Acuerdo',
+      title: 'Importancia del acuerdo',
+      instruction: 'Explicá por qué el acuerdo es central en la negociación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('acuerdo') &&
+          (v.includes('central') || v.includes('objetivo principal')) &&
+          (v.includes('mas beneficioso') || v.includes('más beneficioso') || v.includes('preferible')) &&
+          (v.includes('ruptura') || v.includes('quiebre') || v.includes('fin de la relacion') || v.includes('fin de la relación'))
+        );
+      },
+      tutor: 'Pensá en continuidad.',
+      explanation: 'El acuerdo es central porque resulta más beneficioso que la ruptura de la relación.' // [file:26]
+    },
+    {
+      type: 'blanks',
+      badge: 'Proceso',
+      title: 'Proceso de negociación',
+      instruction:
+        'Completá las frases.<br><br>' +
+        'La negociación implica __________ entre las partes.<br>' +
+        'El acuerdo se logra mediante __________ mutuas.',
+      blanks: ['comunicacion', 'concesiones'],
+      tutor: 'Pensá en intercambio.',
+      explanation: 'La negociación es un proceso dinámico de comunicación y concesiones mutuas.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Negociador',
+      title: 'Rol del negociador',
+      instruction: 'Explicá qué se espera de un negociador.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('negociador')) &&
+          (v.includes('gestione el conflicto') || v.includes('maneje el conflicto') || v.includes('administre el conflicto')) &&
+          (v.includes('forma constructiva') || v.includes('constructivamente')) &&
+          (v.includes('alcanzar acuerdos') || v.includes('buscar acuerdos'))
+        );
+      },
+      tutor: 'Pensá en gestión del conflicto.',
+      explanation: 'Se espera que el negociador gestione el conflicto de forma constructiva para alcanzar acuerdos.' // [file:26]
+    },
+    {
+      type: 'checklist',
+      badge: 'Elementos',
+      title: 'Elementos básicos de la negociación',
+      instruction: 'Identificá elementos presentes en toda negociación.',
+      items: [
+        { text: 'Partes', correct: true },
+        { text: 'Intereses', correct: true },
+        { text: 'Imposición absoluta', correct: false }
+      ],
+      tutor: 'Pensá en actores.',
+      explanation: 'Toda negociación involucra partes con intereses distintos.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Concesiones',
+      title: 'Concesiones recíprocas',
+      instruction: 'Explicá el significado de “ceder algo a cambio de algo”.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('ceder algo') || v.includes('concesion') || v.includes('concesión')) &&
+          (v.includes('a cambio de') || v.includes('reciproco') || v.includes('recíproco')) &&
+          (v.includes('acercar posiciones') || v.includes('acuerdo') || v.includes('intercambio'))
+        );
+      },
+      tutor: 'Pensá en reciprocidad.',
+      explanation: 'Significa realizar concesiones recíprocas para acercar posiciones.' // [file:26]
+    },
+    {
+      type: 'traffic',
+      badge: 'Conceptos',
+      title: 'Evaluación conceptual',
+      instruction: 'Indicá si las afirmaciones son correctas o incorrectas.',
+      items: [
+        { text: 'La negociación busca evitar el conflicto', color: 'red' },
+        { text: 'La negociación gestiona el conflicto', color: 'green' },
+        { text: 'El acuerdo es preferible a la ruptura', color: 'green' }
+      ],
+      tutor: 'Pensá en conflicto constructivo.',
+      explanation: 'La negociación no elimina el conflicto, lo gestiona para alcanzar acuerdos preferibles a la ruptura.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Cotidiano',
+      title: 'Negociación en la vida cotidiana',
+      instruction: 'Explicá por qué la negociación es parte de la vida cotidiana.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('vida cotidiana') || v.includes('vida diaria')) &&
+          (v.includes('presente en la mayoria de las relaciones') || v.includes('presente en muchas relaciones') || v.includes('en la mayoría de las relaciones')) &&
+          (v.includes('intercambios') || v.includes('acuerdos') || v.includes('pactos'))
+        );
+      },
+      tutor: 'Pensá en vida diaria.',
+      explanation: 'La negociación está presente en la mayoría de las relaciones humanas porque implica intercambios constantes.' // [file:26]
+    }
+  ],
+
+  // ===================== ANÁLISIS CRÍTICO =====================
+
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Estilos',
+      title: 'Negociación competitiva',
+      instruction: 'Analizá las características de la negociación competitiva.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('negociacion competitiva') || v.includes('negociación competitiva')) &&
+          (v.includes('adversario') || v.includes('contraparte como enemigo') || v.includes('rival')) &&
+          (v.includes('victoria propia') || v.includes('ganar-perder') || v.includes('imponer posicion') || v.includes('defensa de posiciones'))
+        );
+      },
+      tutor: 'Pensá en ganar–perder.',
+      explanation: 'La negociación competitiva se centra en la victoria propia y la defensa de posiciones.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Estilos',
+      title: 'Negociación colaborativa',
+      instruction: 'Analizá las características de la negociación colaborativa.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('negociacion colaborativa') || v.includes('negociación colaborativa')) &&
+          (v.includes('cooperacion') || v.includes('cooperación') || v.includes('colaboracion') || v.includes('colaboración')) &&
+          (v.includes('acuerdos satisfactorios para ambas partes') || v.includes('ganar-ganar') || v.includes('beneficio mutuo'))
+        );
+      },
+      tutor: 'Pensá en ganar–ganar.',
+      explanation: 'La negociación colaborativa busca acuerdos satisfactorios para ambas partes.' // [file:26]
+    },
+    {
+      type: 'checklist',
+      badge: 'Diferencias',
+      title: 'Rasgos de la negociación colaborativa',
+      instruction: 'Identificá rasgos de la negociación colaborativa.',
+      items: [
+        { text: 'Confianza', correct: true },
+        { text: 'Confrontación', correct: false },
+        { text: 'Búsqueda de acuerdo', correct: true }
+      ],
+      tutor: 'Pensá en cooperación.',
+      explanation: 'El enfoque colaborativo prioriza la confianza y la búsqueda de acuerdo.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Elección',
+      title: 'Elección del estilo',
+      instruction: 'Explicá por qué no existe un único estilo válido de negociación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('no existe un unico estilo') || v.includes('no hay un solo estilo')) &&
+          (v.includes('depende del contexto') || v.includes('segun el contexto') || v.includes('según el contexto')) &&
+          (v.includes('naturaleza') || v.includes('tipo de negociacion') || v.includes('complejidad'))
+        );
+      },
+      tutor: 'Pensá en contexto.',
+      explanation: 'El estilo adecuado depende de la naturaleza, complejidad y contexto de la negociación.' // [file:26]
+    },
+    {
+      type: 'blanks',
+      badge: 'Duración',
+      title: 'Duración de la negociación',
+      instruction:
+        'Completá las frases.<br><br>' +
+        'Una negociación simple suele ser __________.<br>' +
+        'Una negociación compleja es generalmente __________.',
+      blanks: ['corta', 'prolongada'],
+      tutor: 'Pensá en tiempo.',
+      explanation: 'La duración (corta o prolongada) influye en el estilo de negociación elegido.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Poder',
+      title: 'Posición dominante',
+      instruction: 'Analizá el impacto de la posición dominante en la negociación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('posicion dominante') || v.includes('posición dominante') || v.includes('poder')) &&
+          (v.includes('imponer condiciones') || v.includes('fijar terminos') || v.includes('imponer terminos')) &&
+          (v.includes('no garantiza el cumplimiento') || v.includes('no asegura cumplimiento') || v.includes('riesgo de incumplimiento'))
+        );
+      },
+      tutor: 'Pensá en límites reales.',
+      explanation: 'Una posición dominante permite imponer condiciones, pero no garantiza el cumplimiento del acuerdo.' // [file:26]
+    },
+    {
+      type: 'checklist',
+      badge: 'Criterios',
+      title: 'Criterios para elegir el estilo',
+      instruction: 'Identificá criterios para elegir el estilo de negociación.',
+      items: [
+        { text: 'Complejidad', correct: true },
+        { text: 'Duración', correct: true },
+        { text: 'Imposición automática', correct: false }
+      ],
+      tutor: 'Pensá en análisis previo.',
+      explanation: 'El análisis de la complejidad y la duración ayuda a definir el estilo más conveniente.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Cumplimiento',
+      title: 'Acuerdo cumplible',
+      instruction: 'Explicá por qué un acuerdo debe poder cumplirse.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('acuerdo') &&
+          (v.includes('debe poder cumplirse') || v.includes('debe ser cumplible') || v.includes('realista')) &&
+          (v.includes('ejecucion') || v.includes('ejecución') || v.includes('llevarse a la practica') || v.includes('llevarlo a la práctica')) &&
+          (v.includes('compromiso') || v.includes('viable') || v.includes('posible'))
+        );
+      },
+      tutor: 'Pensá más allá del papel.',
+      explanation: 'Un acuerdo solo es útil si puede llevarse a la práctica.' // [file:26]
+    },
+    {
+      type: 'traffic',
+      badge: 'Estilos',
+      title: 'Evaluación de estilos',
+      instruction: 'Indicá afirmaciones correctas o incorrectas.',
+      items: [
+        { text: 'La negociación competitiva siempre es negativa', color: 'red' },
+        { text: 'El contexto define el estilo adecuado', color: 'green' },
+        { text: 'Un acuerdo injusto puede fracasar', color: 'green' }
+      ],
+      tutor: 'Pensá en sostenibilidad.',
+      explanation: 'El estilo debe permitir acuerdos sostenibles y justos según el contexto.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Análisis',
+      title: 'Analizar el tipo de negociación',
+      instruction: 'Explicá por qué analizar el tipo de negociación mejora los resultados.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('analizar el tipo de negociacion') || v.includes('analisis previo')) &&
+          (v.includes('elegir estrategias') || v.includes('definir estrategia') || v.includes('planificar')) &&
+          (v.includes('mejores resultados') || v.includes('resultados mas efectivos') || v.includes('acuerdos mas convenientes'))
+        );
+      },
+      tutor: 'Pensá en preparación.',
+      explanation: 'El análisis previo permite elegir estrategias más efectivas y lograr mejores acuerdos.' // [file:26]
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Simple',
+      title: 'Negociación simple',
+      instruction: 'Describí una negociación simple.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('negociacion simple') || v.includes('negociación simple')) &&
+          (v.includes('una sola variable') || v.includes('solo el precio') || v.includes('precio como unica variable'))
+        );
+      },
+      tutor: 'Pensá en una sola variable.',
+      explanation: 'Una negociación simple gira en torno a una variable, como el precio.' // [file:26]
+    },
+    {
+      type: 'traffic',
+      badge: 'Complejidad',
+      title: 'Estilos según duración',
+      instruction: 'Indicá afirmaciones correctas o incorrectas.',
+      items: [
+        { text: 'Una negociación a largo plazo admite injusticias', color: 'red' },
+        { text: 'La negociación compleja requiere mayor cuidado', color: 'green' },
+        { text: 'El acuerdo debe sostenerse en el tiempo', color: 'green' }
+      ],
+      tutor: 'Pensá en continuidad.',
+      explanation: 'Las negociaciones largas exigen equilibrio y acuerdos sostenibles.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Preparación',
+      title: 'Consecuencias de no prepararse',
+      instruction: 'Explicá qué ocurre si un negociador no se prepara.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('no se prepara') || v.includes('sin preparacion') || v.includes('sin preparación')) &&
+          (v.includes('queda limitado a reaccionar') || v.includes('solo reacciona') || v.includes('improvisa')) &&
+          (v.includes('desventaja') || v.includes('posicion debil') || v.includes('pierde poder'))
+        );
+      },
+      tutor: 'Pensá en improvisar.',
+      explanation: 'Un negociador sin preparación queda limitado a reaccionar y suele estar en desventaja.' // [file:26]
+    },
+    {
+      type: 'checklist',
+      badge: 'Preparación',
+      title: 'Elementos de la preparación',
+      instruction: 'Identificá elementos de la preparación.',
+      items: [
+        { text: 'Objetivos', correct: true },
+        { text: 'Información', correct: true },
+        { text: 'Improvisación', correct: false }
+      ],
+      tutor: 'Pensá antes de negociar.',
+      explanation: 'La preparación es clave del éxito e incluye definir objetivos y reunir información.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Objetivos',
+      title: 'Objetivos G, P y T',
+      instruction: 'Explicá la diferencia entre objetivos G, P y T.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('objetivos g') &&
+          v.includes('objetivos p') &&
+          v.includes('objetivos t') &&
+          (v.includes('deseados') || v.includes('preferidos') || v.includes('pretendidos') || v.includes('imprescindibles'))
+        );
+      },
+      tutor: 'Pensá en niveles.',
+      explanation: 'Los objetivos G son deseados, P pretendidos y T imprescindibles.' // [file:26]
+    },
+    {
+      type: 'traffic',
+      badge: 'Objetivos',
+      title: 'Evaluar los objetivos',
+      instruction: 'Indicá afirmaciones correctas o incorrectas.',
+      items: [
+        { text: 'Todos los objetivos tienen igual importancia', color: 'red' },
+        { text: 'Es necesario priorizar objetivos', color: 'green' },
+        { text: 'Conocer al oponente es clave', color: 'green' }
+      ],
+      tutor: 'Pensá en estrategia.',
+      explanation: 'La preparación ordena la negociación mediante la priorización de objetivos y el conocimiento de la otra parte.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'MAAN',
+      title: 'MAAN: mejor alternativa',
+      instruction: 'Explicá qué es la MAAN.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('maan') || v.includes('mejor alternativa a un acuerdo negociado')) &&
+          (v.includes('alternativa') || v.includes('plan b')) &&
+          (v.includes('si no se alcanza un acuerdo') || v.includes('en caso de no acuerdo'))
+        );
+      },
+      tutor: 'Pensá en plan B.',
+      explanation: 'La MAAN es la mejor alternativa si no se alcanza un acuerdo.' // [file:26]
+    },
+    {
+      type: 'checklist',
+      badge: 'MAAN',
+      title: 'Funciones de la MAAN',
+      instruction: 'Identificá funciones de la MAAN.',
+      items: [
+        { text: 'Definir límite', correct: true },
+        { text: 'Reducir riesgo', correct: true },
+        { text: 'Garantizar acuerdo', correct: false }
+      ],
+      tutor: 'Pensá en respaldo.',
+      explanation: 'La MAAN fortalece la posición negociadora al definir límites y reducir riesgos.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Información',
+      title: 'Importancia de la información',
+      instruction: 'Explicá la importancia de la información en la negociación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('informacion') &&
+          (v.includes('aumenta el poder de negociacion') || v.includes('da ventaja') || v.includes('fortalece la estrategia')) &&
+          (v.includes('mejor decision') || v.includes('mejores acuerdos') || v.includes('estrategia'))
+        );
+      },
+      tutor: 'Pensá en ventaja.',
+      explanation: 'La información aumenta el poder de negociación y mejora la toma de decisiones.' // [file:26]
+    },
+    {
+      type: 'traffic',
+      badge: 'Información final',
+      title: 'Evaluación sobre información',
+      instruction: 'Indicá afirmaciones correctas o incorrectas.',
+      items: [
+        { text: 'Más información mejora el acuerdo', color: 'green' },
+        { text: 'La información debe compartirse toda', color: 'red' },
+        { text: 'La información condiciona expectativas', color: 'green' }
+      ],
+      tutor: 'Pensá en control.',
+      explanation: 'La información debe administrarse estratégicamente porque condiciona expectativas y resultados.' // [file:26]
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+
+  practica: [
+    {
+      type: 'text',
+      badge: 'Actitud',
+      title: 'Actitud inicial en la negociación',
+      instruction: 'Explicá la actitud adecuada al inicio de una negociación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('inicio de la negociacion') || v.includes('actitud inicial')) &&
+          (v.includes('evitar ataques') || v.includes('no agredir') || v.includes('no confrontar')) &&
+          (v.includes('favorecer el dialogo') || v.includes('clima de respeto') || v.includes('escucha'))
+        );
+      },
+      tutor: 'Pensá en clima inicial.',
+      explanation: 'La actitud inicial debe evitar ataques y favorecer el diálogo.' // [file:26]
+    },
+    {
+      type: 'checklist',
+      badge: 'Conductas',
+      title: 'Conductas a evitar',
+      instruction: 'Identificá conductas que deben evitarse en la negociación.',
+      items: [
+        { text: 'Interrumpir', correct: true },
+        { text: 'Escuchar', correct: false },
+        { text: 'Amenazar', correct: true }
+      ],
+      tutor: 'Pensá en discusión destructiva.',
+      explanation: 'Interrumpir y amenazar dificultan el acuerdo y dañan la relación.' // [file:26]
+    },
+    {
+      type: 'blanks',
+      badge: 'Propuestas',
+      title: 'Formulación de propuestas',
+      instruction:
+        'Completá las frases.<br><br>' +
+        'Una propuesta debe ser __________.<br>' +
+        'Toda propuesta debe ser __________.',
+      blanks: ['clara', 'condicional'],
+      tutor: 'Pensá en “Si… entonces”.',
+      explanation: 'Las propuestas claras y condicionales ordenan la negociación.' // [file:26]
+    },
+    {
+      type: 'traffic',
+      badge: 'Propuestas',
+      title: 'Evaluar propuestas',
+      instruction: 'Indicá afirmaciones correctas o incorrectas.',
+      items: [
+        { text: 'Proponer reduce la tensión', color: 'green' },
+        { text: 'Interrumpir propuestas es útil', color: 'red' },
+        { text: 'Escuchar propuestas es clave', color: 'green' }
+      ],
+      tutor: 'Pensá en respeto.',
+      explanation: 'Las propuestas requieren escucha y suelen reducir la tensión al abrir alternativas.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Concesiones',
+      title: 'Principio de las concesiones',
+      instruction: 'Explicá el principio básico de las concesiones.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('concesion') &&
+          (v.includes('nada gratis') || v.includes('obtener algo a cambio') || v.includes('intercambio') || v.includes('reciprocidad'))
+        );
+      },
+      tutor: 'Pensá en “nada gratis”.',
+      explanation: 'Toda concesión debe obtener algo a cambio.' // [file:26]
+    },
+    {
+      type: 'checklist',
+      badge: 'Reglas',
+      title: 'Reglas de las concesiones',
+      instruction: 'Identificá reglas básicas de las concesiones.',
+      items: [
+        { text: 'Ser condicionales', correct: true },
+        { text: 'Ser gratuitas', correct: false },
+        { text: 'Valorar para el otro', correct: true }
+      ],
+      tutor: 'Pensá en intercambio.',
+      explanation: 'Las concesiones deben ser condicionales y tener valor para la otra parte.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Cierre',
+      title: 'Función del cierre',
+      instruction: 'Explicá la función del cierre en la negociación.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          v.includes('cierre') &&
+          (v.includes('consolidar el acuerdo') || v.includes('formalizar el acuerdo') || v.includes('confirmar decisiones')) &&
+          (v.includes('decision final') || v.includes('momento limite') || v.includes('límite'))
+        );
+      },
+      tutor: 'Pensá en final.',
+      explanation: 'El cierre busca consolidar el acuerdo alcanzado.' // [file:26]
+    },
+    {
+      type: 'traffic',
+      badge: 'Cierre',
+      title: 'Tipos de cierre',
+      instruction: 'Indicá afirmaciones correctas o incorrectas.',
+      items: [
+        { text: 'El cierre siempre implica concesión', color: 'red' },
+        { text: 'El cierre con resumen ordena acuerdos', color: 'green' },
+        { text: 'Un cierre prematuro es riesgoso', color: 'green' }
+      ],
+      tutor: 'Pensá en momento oportuno.',
+      explanation: 'El cierre debe ser creíble, oportuno y puede incluir un resumen para ordenar acuerdos.' // [file:26]
+    },
+    {
+      type: 'text',
+      badge: 'Resumen',
+      title: 'Resumir el acuerdo',
+      instruction: 'Explicá por qué debe resumirse el acuerdo.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('resumen del acuerdo') || v.includes('resumir el acuerdo')) &&
+          (v.includes('asegura que ambas partes entiendan') || v.includes('claridad') || v.includes('evitar confusiones')) &&
+          (v.includes('compromiso') || v.includes('ejecucion') || v.includes('ejecución'))
+        );
+      },
+      tutor: 'Pensá en evitar confusiones.',
+      explanation: 'El resumen asegura que ambas partes entiendan lo acordado y facilita su ejecución.' // [file:26]
+    },
+    {
+      type: 'checklist',
+      badge: 'Perfil',
+      title: 'Perfil del negociador efectivo',
+      instruction: 'Marcá características del negociador efectivo.',
+      items: [
+        { text: 'Preparado', correct: true },
+        { text: 'Observador', correct: true },
+        { text: 'Impulsivo', correct: false }
+      ],
+      tutor: 'Pensá en control y análisis.',
+      explanation: 'El negociador efectivo actúa con preparación y observación, no de forma impulsiva.' // [file:26]
+    }
+  ]
+
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
